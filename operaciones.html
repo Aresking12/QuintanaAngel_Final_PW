@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página 4 - Calculadora</title>
+    <link rel="stylesheet" href="css/styles3.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 id="titulo-pagina4">Calculadora de Operaciones</h1>
+            <p id="mensaje-usuario-p4" class="user-name"></p>
+        </header>
+
+        <section class="calculadora-section">
+            <h2>Operaciones Matemáticas</h2>
+            <p class="subtitulo">Selecciona una operación y presiona el botón para calcular</p>
+            
+            <div class="tabla-container">
+                <table class="tabla-animada tabla-calculadora">
+                    <thead>
+                        <tr>
+                            <th class="header-animado header-1">
+                                <span>Operación</span>
+                            </th>
+                            <th class="header-animado header-2">
+                                <span>Descripción</span>
+                            </th>
+                            <th class="header-animado header-3">
+                                <span>Botones</span>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="fila-datos fila-operacion">
+                            <td data-label="Operación" class="operacion-nombre">
+                                <span class="icono-operacion">➕</span> SUMA
+                            </td>
+                            <td data-label="Descripción">Suma los 2 números ingresados</td>
+                            <td data-label="Botones">
+                                <button class="btn-operacion btn-suma" onclick="realizarOperacion('suma')">
+                                    Calcular
+                                </button>
+                            </td>
+                        </tr>
+                        <tr class="fila-datos fila-operacion">
+                            <td data-label="Operación" class="operacion-nombre">
+                                <span class="icono-operacion">➗</span> División
+                            </td>
+                            <td data-label="Descripción">Divide el 1er número con el 2do ingresado</td>
+                            <td data-label="Botones">
+                                <button class="btn-operacion btn-division" onclick="realizarOperacion('division')">
+                                    Calcular
+                                </button>
+                            </td>
+                        </tr>
+                        <tr class="fila-datos fila-operacion">
+                            <td data-label="Operación" class="operacion-nombre">
+                                <span class="icono-operacion">📊</span> Promedio
+                            </td>
+                            <td data-label="Descripción">Promediar los 2 números ingresados</td>
+                            <td data-label="Botones">
+                                <button class="btn-operacion btn-promedio" onclick="realizarOperacion('promedio')">
+                                    Calcular
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Panel de resultados -->
+            <div id="panel-resultados" class="panel-resultados" style="display: none;">
+                <h3>Resultado de la Operación</h3>
+                <div class="resultado-contenido">
+                    <p id="operacion-realizada" class="operacion-info"></p>
+                    <p id="calculo-detalle" class="calculo-info"></p>
+                    <p id="resultado-final" class="resultado-valor"></p>
+                </div>
+                <button class="btn-cerrar" onclick="cerrarResultado()">Cerrar</button>
+            </div>
+
+            <!-- Historial de operaciones -->
+            <div class="historial-section">
+                <h3>Historial de Operaciones</h3>
+                <div id="historial-lista" class="historial-lista">
+                    <p class="historial-vacio">No hay operaciones realizadas aún</p>
+                </div>
+                <button class="btn-limpiar-historial" onclick="limpiarHistorial()">
+                    Limpiar Historial
+                </button>
+            </div>
+        </section>
+
+        <!-- Navegación -->
+     <div class="navegacion">
+         <div class="botones-container">
+            <a href="index.html" class="btn-animado btn-1">
+                <span>🏠</span>
+                <span>Inicio</span>
+            </a>
+            
+            <a href="galeria.html" class="btn-animado btn-1">
+                <span>🖼️</span>
+                <span>Galería</span>
+            </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/operaciones.js"></script>
+</body>
+</html>

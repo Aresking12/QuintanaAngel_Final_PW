@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Red Social - Página Principal</title>
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+    <!-- Modal de Bienvenida -->
+    <div id="welcomeModal" class="modal-overlay">
+        <div class="modal">
+            <h2>¡Bienvenido !</h2>
+            <form id="welcomeForm">
+                <input type="text" id="nombre" placeholder="Nombre" required>
+                <input type="text" id="apellido" placeholder="Apellido" required>
+                <input type="number" id="edad" placeholder="Edad" required min="1" max="120">
+                <button type="submit">Continuar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div id="welcomeMessage" class="welcome-message hidden"></div>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <div class="container">
+        <section class="hero">
+            <h1>Trabajo Final de Examen – Computación Gráfica y Programación Web</h1>
+            <p>Este proyecto final reúne todos los trabajos desarrollados durante el curso, incluyendo HTML básico, simulador de banco, galería de imágenes, operaciones matemáticas, manejo de formularios, uso de APIs, contenidos multimedia y una red social funcional.</p>
+        </section>
+
+        <div class="features">
+            <div class="feature-item">
+                <button class="feature-button" onclick="toggleFeature(this)">
+                    <div class="feature-button-content">
+                        <span class="feature-icon">📚</span>
+                        <span>Html Basico</span>
+                    </div>
+                    <span class="arrow">▼</span>
+                </button>
+                <div class="feature-dropdown">
+                    <a href="Tabla de productos.html">Productos</a>
+                    <a href="productos.html">Tabla de Productos</a>
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <button class="feature-button" onclick="toggleFeature(this)">
+                    <div class="feature-button-content">
+                        <span class="feature-icon">🏦</span>
+                        <span>Sistema Bancario</span>
+                    </div>
+                    <span class="arrow">▼</span>
+                </button>
+                <div class="feature-dropdown">
+                    <a href="banco_miembros.html">Banco Miembros</a>
+                    <a href="banco_tabla.html">Banco Tabla</a>
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <button class="feature-button" onclick="toggleFeature(this)">
+                    <div class="feature-button-content">
+                        <span class="feature-icon">🖼️</span>
+                        <span>Galería</span>
+                    </div>
+                    <span class="arrow">▼</span>
+                </button>
+                <div class="feature-dropdown">
+                    <a href="operaciones.html">Operaciones matematico</a>
+                    <a href="galeria.html">imagenes</a>
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <button class="feature-button" onclick="toggleFeature(this)">
+                    <div class="feature-button-content">
+                        <span class="feature-icon">🌐</span>
+                        <span>APIs</span>
+                    </div>
+                    <span class="arrow">▼</span>
+                </button>
+                <div class="feature-dropdown">
+                    <a href="paises.html">Paises</a>
+                    <a href="pokemon.html">Pokemon</a>
+                    <a href="rick.html">Rick</a>
+                    <a href="clima.html">Clima</a>
+                    <a href="cripto.html">Cripto</a>
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <button class="feature-button" onclick="toggleFeature(this)">
+                    <div class="feature-button-content">
+                        <span class="feature-icon">📝</span>
+                        <span>Formularios</span>
+                    </div>
+                    <span class="arrow">▼</span>
+                </button>
+                <div class="feature-dropdown">
+                    <a href="prueba.html">prueba</a>
+                    <a href="matriculación.html">matriculación</a>
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <button class="feature-button" onclick="toggleFeature(this)">
+                    <div class="feature-button-content">
+                        <span class="feature-icon">🎵</span>
+                        <span>Multimedia</span>
+                    </div>
+                    <span class="arrow">▼</span>
+                </button>
+                <div class="feature-dropdown">
+                    <a href="multimedia1.html">multimedia1</a>
+                    <a href="multimedia2.html">multimedia2</a>
+                    <a href="multimedia3.html">multimedia3</a>
+                    <a href="menu1.html">menu1</a>
+                    <a href="menu2.html">menu2</a>
+                    <a href="menu3.html">menu3</a>
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <button class="feature-button" onclick="toggleFeature(this)">
+                    <div class="feature-button-content">
+                        <span class="feature-icon">👥</span>
+                        <span>Red Social</span>
+                    </div>
+                    <span class="arrow">▼</span>
+                </button>
+                <div class="feature-dropdown">
+                    <a href="social_comentario.html">Social comentario</a>
+                    <a href="social_media.html">Social Media</a>
+                    <a href="social_noticias.html">Social Noticia</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/index.js"></script>
+</body>
+</html>

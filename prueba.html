@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen de Ciencias Naturales</title>
+    <link rel="stylesheet" href="css/styles5.css">
+</head>
+<body>
+
+    <header>
+        <h1>EXAMEN DE CIENCIAS NATURALES</h1>
+    </header>
+
+    <form id="formExamen" class="formulario">
+
+        <div class="pregunta">
+            <h3>1. ¿El Sol es una estrella?</h3>
+            <div class="opciones">
+                <label><input type="radio" name="p1" value="a"> a. Verdadero</label>
+                <label><input type="radio" name="p1" value="b"> b. Falso</label>
+            </div>
+        </div>
+
+        <div class="pregunta">
+            <h3>2. ¿Cuántos planetas tiene el Sistema Solar?</h3>
+            <div class="opciones">
+                <label><input type="radio" name="p2" value="a"> a. 7</label>
+                <label><input type="radio" name="p2" value="b"> b. 8</label>
+                <label><input type="radio" name="p2" value="c"> c. 9</label>
+                <label><input type="radio" name="p2" value="d"> d. 10</label>
+            </div>
+        </div>
+
+        <div class="pregunta">
+            <h3>3. ¿Las plantas producen su propio alimento?</h3>
+            <div class="opciones">
+                <label><input type="radio" name="p3" value="a"> a. Verdadero</label>
+                <label><input type="radio" name="p3" value="b"> b. Falso</label>
+            </div>
+        </div>
+
+        <div class="pregunta">
+            <h3>4. ¿Qué gas respiran los seres humanos?</h3>
+            <div class="opciones">
+                <label><input type="radio" name="p4" value="a"> a. Dióxido de carbono</label>
+                <label><input type="radio" name="p4" value="b"> b. Oxígeno</label>
+                <label><input type="radio" name="p4" value="c"> c. Nitrógeno</label>
+                <label><input type="radio" name="p4" value="d"> d. Hidrógeno</label>
+            </div>
+        </div>
+
+        <div class="pregunta">
+            <h3>5. ¿El agua hierve a 100 grados Celsius?</h3>
+            <div class="opciones">
+                <label><input type="radio" name="p5" value="a"> a. Verdadero</label>
+                <label><input type="radio" name="p5" value="b"> b. Falso</label>
+            </div>
+        </div>
+
+        <div class="pregunta">
+            <h3>6. ¿Cuál es el órgano más grande del cuerpo humano?</h3>
+            <div class="opciones">
+                <label><input type="radio" name="p6" value="a"> a. El corazón</label>
+                <label><input type="radio" name="p6" value="b"> b. El cerebro</label>
+                <label><input type="radio" name="p6" value="c"> c. La piel</label>
+                <label><input type="radio" name="p6" value="d"> d. El hígado</label>
+            </div>
+        </div>
+
+        <div class="pregunta">
+            <h3>7. ¿Los dinosaurios vivieron al mismo tiempo que los humanos?</h3>
+            <div class="opciones">
+                <label><input type="radio" name="p7" value="a"> a. Verdadero</label>
+                <label><input type="radio" name="p7" value="b"> b. Falso</label>
+            </div>
+        </div>
+
+        <div class="pregunta">
+            <h3>8. ¿Qué animal es mamífero?</h3>
+            <div class="opciones">
+                <label><input type="radio" name="p8" value="a"> a. Tiburón</label>
+                <label><input type="radio" name="p8" value="b"> b. Águila</label>
+                <label><input type="radio" name="p8" value="c"> c. Delfín</label>
+                <label><input type="radio" name="p8" value="d"> d. Cocodrilo</label>
+            </div>
+        </div>
+
+        <div class="botones">
+            <button type="submit" class="btn">ENVIAR</button>
+            <a href="index.html" class="btn volver">Volver al Inicio</a>
+        </div>
+    </form>
+
+    <div id="resultado" class="resultado">
+        <h2>Resultado del Examen</h2>
+        <div class="nota" id="resNota"></div>
+        <p id="resMensaje"></p>
+        <button class="btn" onclick="location.reload()">Realizar Nuevo Examen</button>
+        <a href="indexbasico.html" class="btn volver">Volver al Inicio</a>
+    </div>
+
+    <script>
+        document.getElementById('formExamen').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const respuestasCorrectas = {
+                p1: 'a',   // El Sol es una estrella: Verdadero
+                p2: 'b',   // 8 planetas
+                p3: 'a',   // Las plantas producen su alimento: Verdadero
+                p4: 'b',   // Oxígeno
+                p5: 'a',   // Agua hierve a 100°C: Verdadero
+                p6: 'c',   // La piel
+                p7: 'b',   // Dinosaurios con humanos: Falso
+                p8: 'c',   // Delfín es mamífero
+                p9: 'a',   // Tierra gira alrededor del Sol: Verdadero
+                p10: 'b',  // 206 huesos
+                p11: 'a',  // Insectos tienen 6 patas: Verdadero
+                p12: 'b',  // Hielo es sólido
+                p13: 'b',  // Luna produce luz: Falso
+                p14: 'b',  // Fotosíntesis: luz, agua y CO2
+                p15: 'a'   // Corazón tiene 4 cavidades: Verdadero
+            };
+
+            let correctas = 0;
+            for (let pregunta in respuestasCorrectas) {
+                const respuesta = document.querySelector(`input[name="${pregunta}"]:checked`);
+                if (respuesta && respuesta.value === respuestasCorrectas[pregunta]) {
+                    correctas++;
+                }
+            }
+
+            const nota = (correctas * 10) / 15;
+            document.getElementById('resNota').textContent = nota.toFixed(2);
+
+            let mensaje = '';
+            if (nota >= 7) mensaje = '¡Aprobado! Excelente trabajo.';
+            else if (nota >= 4) mensaje = 'Regular. Debes estudiar más.';
+            else mensaje = 'Desaprobado. Es necesario repasar el contenido.';
+
+            document.getElementById('resMensaje').textContent = mensaje;
+
+            document.getElementById('formExamen').style.display = 'none';
+            document.getElementById('resultado').classList.add('mostrar');
+        });
+    </script>
+
+</body>
+</html>
